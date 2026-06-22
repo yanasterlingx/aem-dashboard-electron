@@ -1,0 +1,105 @@
+@use './styles/tokens' as *;
+
+// ============================================================
+// AEMENERSOL DASHBOARD — GLOBAL STYLES
+// Token values (colors, type, radius) live in ./styles/_tokens.scss
+// so component stylesheets can @use them without re-emitting the
+// global rules below.
+// ============================================================
+
+:root {
+  --navy-950: #{$navy-950};
+  --navy-900: #{$navy-900};
+  --navy-800: #{$navy-800};
+  --navy-700: #{$navy-700};
+  --teal-500: #{$teal-500};
+  --teal-600: #{$teal-600};
+  --teal-100: #{$teal-100};
+  --amber-500: #{$amber-500};
+  --amber-100: #{$amber-100};
+  --danger-500: #{$danger-500};
+  --success-500: #{$success-500};
+  --canvas: #{$canvas};
+  --surface: #{$surface};
+  --ink-900: #{$ink-900};
+  --ink-700: #{$ink-700};
+  --ink-500: #{$ink-500};
+  --ink-300: #{$ink-300};
+  --border: #{$border};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-body;
+  background: $canvas;
+  color: $ink-900;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 700;
+  color: $ink-900;
+  margin: 0;
+}
+
+a {
+  color: $teal-600;
+  text-decoration: none;
+
+  &:hover {
+    color: $navy-700;
+  }
+}
+
+button {
+  font-family: $font-body;
+}
+
+// Visible keyboard focus — accessibility floor
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid $teal-500;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: $font-mono;
+}
+
+// Respect reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Scrollbar styling (webkit)
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: $ink-300;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

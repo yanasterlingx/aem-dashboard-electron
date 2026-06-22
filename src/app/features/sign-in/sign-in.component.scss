@@ -1,0 +1,287 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  min-height: 100vh;
+}
+
+.signin {
+  display: flex;
+  min-height: 100vh;
+  background: $canvas;
+
+  @media (max-width: 860px) {
+    flex-direction: column;
+  }
+}
+
+// ---------- Brand panel ----------
+.signin__brand {
+  position: relative;
+  flex: 1 1 46%;
+  min-height: 100vh;
+  background: linear-gradient(155deg, $navy-950 0%, $navy-900 55%, $navy-700 100%);
+  color: #fff;
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+
+  @media (max-width: 860px) {
+    min-height: 320px;
+    padding: 40px 28px;
+  }
+}
+
+.signin__brand-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+}
+
+.signin__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: $teal-500;
+  margin-bottom: 48px;
+}
+
+.signin__mark-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $teal-500;
+  box-shadow: 0 0 0 4px rgba(0, 184, 169, 0.18);
+}
+
+.signin__headline {
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin-bottom: 18px;
+
+  @media (max-width: 860px) {
+    font-size: 28px;
+  }
+}
+
+.signin__subhead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0 0 40px;
+  max-width: 360px;
+}
+
+.signin__stats {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.signin__stats-value {
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 700;
+  color: $amber-500;
+}
+
+.signin__stats-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.signin__wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  z-index: 1;
+}
+
+// ---------- Form panel ----------
+.signin__form-panel {
+  flex: 1 1 54%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.signin__form-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.signin__form-header {
+  margin-bottom: 28px;
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    color: $ink-500;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.signin__banner {
+  font-size: 13px;
+  padding: 11px 14px;
+  border-radius: $radius-sm;
+  margin-bottom: 20px;
+  line-height: 1.5;
+
+  &--error {
+    background: rgba(255, 92, 114, 0.1);
+    color: #C81E3A;
+    border: 1px solid rgba(255, 92, 114, 0.25);
+  }
+
+  &--info {
+    background: $teal-100;
+    color: $teal-600;
+    border: 1px solid rgba(0, 184, 169, 0.25);
+  }
+}
+
+.form-field {
+  margin-bottom: 18px;
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: $ink-700;
+    margin-bottom: 6px;
+  }
+
+  input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: $font-body;
+    color: $ink-900;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: $ink-300;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $teal-500;
+      box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.14);
+    }
+
+    &.is-invalid {
+      border-color: $danger-500;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(255, 92, 114, 0.14);
+      }
+    }
+  }
+}
+
+.form-field__password-wrap {
+  position: relative;
+
+  input {
+    padding-right: 56px;
+  }
+}
+
+.form-field__toggle-visibility {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: $teal-600;
+  cursor: pointer;
+  padding: 4px 6px;
+
+  &:hover {
+    color: $navy-700;
+  }
+}
+
+.form-field__error {
+  font-size: 12px;
+  color: $danger-500;
+  margin: 6px 0 0;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 8px;
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+  background: $teal-500;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+
+  &:hover:not(:disabled) {
+    background: $teal-600;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    background: $ink-300;
+    cursor: not-allowed;
+  }
+}
+
+.signin__demo-fill {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 0;
+  background: none;
+  border: 1px dashed $border;
+  border-radius: $radius-sm;
+  color: $ink-500;
+  font-size: 12.5px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $teal-500;
+    color: $teal-600;
+  }
+}

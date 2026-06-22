@@ -1,0 +1,107 @@
+<div class="signin">
+  <!-- Brand panel -->
+  <div class="signin__brand">
+    <div class="signin__brand-inner">
+      <div class="signin__mark">
+        <span class="signin__mark-dot"></span>
+        AEMENERSOL
+      </div>
+
+      <h1 class="signin__headline">
+        Energy operations,<br />
+        seen clearly.
+      </h1>
+      <p class="signin__subhead">
+        One sign in away from a live view of usage, accounts, and field activity
+        across every site you manage.
+      </p>
+
+      <ul class="signin__stats">
+        <li>
+          <span class="signin__stats-value mono">24/7</span>
+          <span class="signin__stats-label">Live monitoring</span>
+        </li>
+        <li>
+          <span class="signin__stats-value mono">99.9%</span>
+          <span class="signin__stats-label">Platform uptime</span>
+        </li>
+      </ul>
+    </div>
+
+    <svg class="signin__wave" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 C150,180 300,40 450,100 C520,128 560,90 600,70 L600,200 L0,200 Z" fill="rgba(255,255,255,0.05)" />
+      <path d="M0,150 C150,90 320,180 470,130 C530,110 570,140 600,150 L600,200 L0,200 Z" fill="rgba(255,255,255,0.08)" />
+    </svg>
+  </div>
+
+  <!-- Form panel -->
+  <div class="signin__form-panel">
+    <div class="signin__form-card">
+      <div class="signin__form-header">
+        <h2>Sign in</h2>
+        <p>Enter your credentials to access the dashboard.</p>
+      </div>
+
+      <div *ngIf="sessionExpired" class="signin__banner signin__banner--info" role="status">
+        Your session expired. Please sign in again.
+      </div>
+
+      <div *ngIf="serverError" class="signin__banner signin__banner--error" role="alert">
+        {{ serverError }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@aemenersol.com"
+            autocomplete="username"
+            [class.is-invalid]="email?.invalid && email?.touched"
+          />
+          <p class="form-field__error" *ngIf="email?.invalid && email?.touched">
+            <ng-container *ngIf="email?.errors?.['required']">Email is required.</ng-container>
+            <ng-container *ngIf="email?.errors?.['email']">Enter a valid email address.</ng-container>
+          </p>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="form-field__password-wrap">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [class.is-invalid]="password?.invalid && password?.touched"
+            />
+            <button
+              type="button"
+              class="form-field__toggle-visibility"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          <p class="form-field__error" *ngIf="password?.invalid && password?.touched">
+            <ng-container *ngIf="password?.errors?.['required']">Password is required.</ng-container>
+            <ng-container *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters.</ng-container>
+          </p>
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Sign in</span>
+          <span *ngIf="isSubmitting">Signing in&hellip;</span>
+        </button>
+      </form>
+
+      <button type="button" class="signin__demo-fill" (click)="fillTestCredentials()">
+        Use test credentials
+      </button>
+    </div>
+  </div>
+</div>

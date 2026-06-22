@@ -1,0 +1,132 @@
+<div class="dash">
+  <!-- Sidebar -->
+  <aside class="dash__sidebar">
+    <div class="dash__brand">
+      <span class="dash__brand-dot"></span>
+      AEMENERSOL
+    </div>
+
+    <nav class="dash__nav">
+      <a class="dash__nav-item dash__nav-item--active">
+        <span class="dash__nav-icon" aria-hidden="true">&#9635;</span>
+        Overview
+      </a>
+      <a class="dash__nav-item" aria-disabled="true">
+        <span class="dash__nav-icon" aria-hidden="true">&#9670;</span>
+        Accounts
+      </a>
+      <a class="dash__nav-item" aria-disabled="true">
+        <span class="dash__nav-icon" aria-hidden="true">&#9651;</span>
+        Reports
+      </a>
+      <a class="dash__nav-item" aria-disabled="true">
+        <span class="dash__nav-icon" aria-hidden="true">&#9899;</span>
+        Settings
+      </a>
+    </nav>
+
+    <button type="button" class="dash__signout" (click)="signOut()">
+      Sign out
+    </button>
+  </aside>
+
+  <!-- Main -->
+  <div class="dash__main">
+    <header class="dash__topbar">
+      <div>
+        <h1>Overview</h1>
+        <p class="dash__topbar-status">
+          <span class="dash__pulse" aria-hidden="true"></span>
+          Live data
+        </p>
+      </div>
+
+      <div class="dash__topbar-user">
+        <span class="dash__avatar">U</span>
+        <div>
+          <strong>user@aemenersol.com</strong>
+          <span>Signed in</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash__content">
+      <!-- Loading state -->
+      <div *ngIf="isLoading" class="dash__state">
+        <div class="dash__spinner" aria-hidden="true"></div>
+        <p>Loading dashboard data&hellip;</p>
+      </div>
+
+      <!-- Error state -->
+      <div *ngIf="!isLoading && loadError" class="dash__state dash__state--error">
+        <p>{{ loadError }}</p>
+        <button type="button" class="btn-retry" (click)="loadDashboard()">Try again</button>
+      </div>
+
+      <!-- Loaded content -->
+      <ng-container *ngIf="!isLoading && !loadError">
+        <section class="dash__grid">
+          <div class="card card--chart">
+            <div class="card__header">
+              <h2>Distribution</h2>
+              <span class="card__hint">chartDonut</span>
+            </div>
+            <div class="card__chart-body">
+              <canvas
+                baseChart
+                [data]="donutChartData"
+                [options]="donutChartOptions"
+                [type]="'doughnut'"
+              ></canvas>
+            </div>
+          </div>
+
+          <div class="card card--chart">
+            <div class="card__header">
+              <h2>Breakdown</h2>
+              <span class="card__hint">chartbar</span>
+            </div>
+            <div class="card__chart-body">
+              <canvas
+                baseChart
+                [data]="barChartData"
+                [options]="barChartOptions"
+                [type]="'bar'"
+              ></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card--table">
+          <div class="card__header">
+            <h2>Users</h2>
+            <span class="card__hint">{{ totalRecords }} record{{ totalRecords === 1 ? '' : 's' }}</span>
+          </div>
+
+          <div class="table-wrap" *ngIf="tableUsers.length > 0; else emptyTable">
+            <table>
+              <thead>
+                <tr>
+                  <th *ngFor="let col of tableColumns">{{ col }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of tableUsers; trackBy: trackByIndex">
+                  <td *ngFor="let col of tableColumns" [class.mono]="col === 'id'">
+                    {{ row[col] }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ng-template #emptyTable>
+            <div class="dash__empty">
+              <p>No user records to show yet.</p>
+            </div>
+          </ng-template>
+        </section>
+      </ng-container>
+    </main>
+  </div>
+</div>

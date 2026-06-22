@@ -1,0 +1,38 @@
+// ============================================================
+// AEMENERSOL DASHBOARD — DESIGN TOKENS (variables/mixins only)
+// Safe to @use from any component stylesheet without duplicating
+// global CSS output, since this partial contains no top-level
+// CSS rules — only Sass variables.
+// ============================================================
+
+// Palette
+$navy-950:    #0B1320;
+$navy-900:    #0F1B2D;
+$navy-800:    #142840;
+$navy-700:    #1C3656;
+$teal-500:    #00B8A9;
+$teal-600:    #00A193;
+$teal-100:    #E3FBF8;
+$amber-500:   #FFB648;
+$amber-100:   #FFF1DC;
+$danger-500:  #FF5C72;
+$success-500: #2ECC71;
+$canvas:      #F5F7FA;
+$surface:     #FFFFFF;
+$ink-900:     #1B2433;
+$ink-700:     #3C4858;
+$ink-500:     #6B7686;
+$ink-300:     #A7B0BC;
+$border:      #E4E8EE;
+
+// Type
+$font-display: 'Sora', 'Segoe UI', sans-serif;
+$font-body:    'Inter', 'Segoe UI', sans-serif;
+$font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+// Radius / Shadow
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$shadow-card: 0 2px 4px rgba(15, 27, 45, 0.04), 0 8px 24px rgba(15, 27, 45, 0.06);
+$shadow-pop:  0 12px 32px rgba(15, 27, 45, 0.16);
