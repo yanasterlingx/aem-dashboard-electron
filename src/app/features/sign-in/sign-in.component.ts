@@ -4,6 +4,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs/operators';
 import { AuthService } from '../../core/services/auth.service';
+import { LoginResult, OfflineLoginError } from '../../core/models/auth.model';
 
 @Component({
   selector: 'app-sign-in',
@@ -66,18 +67,32 @@ export class SignInComponent implements OnInit {
       .login({ username: email, password })
       .pipe(finalize(() => (this.isSubmitting = false)))
       .subscribe({
-        next: () => this.router.navigate(['/dashboard']),
-        error: (err: HttpErrorResponse) => this.handleLoginError(err)
+        next: (result: LoginResult) => this.onLoginSuccess(result),
+        error: (err: unknown) => this.handleLoginError(err)
       });
   }
 
-  private handleLoginError(err: HttpErrorResponse): void {
-    if (err.status === 401 || err.status === 400) {
-      this.serverError = 'Incorrect email or password. Please try again.';
-    } else if (err.status === 0) {
-      this.serverError = 'Could not reach the server. Check your connection and try again.';
-    } else {
-      this.serverError = 'Something went wrong while signing in. Please try again.';
+  private onLoginSuccess(result: LoginResult): void {
+    this.router.navigate(['/dashboard'], {
+      queryParams: result.source === 'offline' ? { offline: true } : {}
+    });
+  }
+
+  private handleLoginError(err: unknown): void {
+    if (err instanceof OfflineLoginError) {
+      this.serverError = err.message;
+      return;
     }
+
+    if (err instanceof HttpErrorResponse) {
+      if (err.status === 401 || err.status === 400) {
+        this.serverError = 'Incorrect email or password. Please try again.';
+        return;
+      }
+      this.serverError = 'Something went wrong while signing in. Please try again.';
+      return;
+    }
+
+    this.serverError = 'Something went wrong while signing in. Please try again.';
   }
 }

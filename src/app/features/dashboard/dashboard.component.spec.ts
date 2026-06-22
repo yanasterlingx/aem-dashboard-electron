@@ -52,4 +52,22 @@ describe('DashboardComponent', () => {
     expect(component.isLoading).toBeFalse();
     expect(component.loadError).toContain('could not load');
   });
+
+  it('should show an offline-specific error when signed in via the offline cache', () => {
+    // Flush the request ngOnInit already fired in beforeEach, so it
+    // doesn't leak into this test's HttpTestingController.verify().
+    httpMock.expectOne(`${environment.apiBaseUrl}/dashboard`).flush({
+      chartDonut: [],
+      chartbar: [],
+      tableUsers: []
+    });
+
+    component.signedInOffline = true;
+    component.loadDashboard();
+
+    const req = httpMock.expectOne(`${environment.apiBaseUrl}/dashboard`);
+    req.flush('offline', { status: 0, statusText: 'Unknown Error' });
+
+    expect(component.loadError).toContain('signed in offline');
+  });
 });

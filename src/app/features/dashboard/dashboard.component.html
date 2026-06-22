@@ -4,6 +4,7 @@
     <div class="dash__brand">
       <span class="dash__brand-dot"></span>
       AEMENERSOL
+      <span class="dash__platform-badge" *ngIf="isElectron">Desktop</span>
     </div>
 
     <nav class="dash__nav">
@@ -35,9 +36,13 @@
     <header class="dash__topbar">
       <div>
         <h1>Overview</h1>
-        <p class="dash__topbar-status">
+        <p class="dash__topbar-status" *ngIf="!signedInOffline">
           <span class="dash__pulse" aria-hidden="true"></span>
           Live data
+        </p>
+        <p class="dash__topbar-status dash__topbar-status--offline" *ngIf="signedInOffline">
+          <span class="dash__pulse dash__pulse--offline" aria-hidden="true"></span>
+          Signed in offline
         </p>
       </div>
 
@@ -60,7 +65,9 @@
       <!-- Error state -->
       <div *ngIf="!isLoading && loadError" class="dash__state dash__state--error">
         <p>{{ loadError }}</p>
-        <button type="button" class="btn-retry" (click)="loadDashboard()">Try again</button>
+        <button type="button" class="btn-retry" (click)="loadDashboard()">
+          {{ signedInOffline ? 'Check connection and retry' : 'Try again' }}
+        </button>
       </div>
 
       <!-- Loaded content -->

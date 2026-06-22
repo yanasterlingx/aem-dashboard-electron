@@ -15,3 +15,21 @@ export interface LoginResponse {
   bearerToken?: string;
   [key: string]: unknown;
 }
+
+/**
+ * Result of a login attempt. `source` tells the UI whether the session
+ * came from a live API call or from the offline PouchDB cache, so it can
+ * show something like "Signed in offline" if relevant.
+ */
+export interface LoginResult {
+  token: string;
+  source: 'online' | 'offline';
+}
+
+/** Thrown when the API is unreachable and no matching offline credential exists either. */
+export class OfflineLoginError extends Error {
+  constructor(message = 'You appear to be offline and these credentials have not been used on this device before.') {
+    super(message);
+    this.name = 'OfflineLoginError';
+  }
+}

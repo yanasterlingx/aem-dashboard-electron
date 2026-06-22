@@ -1,12 +1,18 @@
 {
   "name": "aem-dashboard",
   "version": "1.0.0",
+  "description": "Aemenersol Dashboard — Sign In + Dashboard, as an Electron desktop app with online API login and offline PouchDB-cached login.",
+  "main": "electron/main.js",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "electron:dev": "concurrently -k -n ANGULAR,ELECTRON -c blue,green \"npm run start -- --port 4200\" \"wait-on http://localhost:4200 && cross-env ELECTRON_START_URL=http://localhost:4200 electron .\"",
+    "electron:build": "ng build --configuration production --base-href ./",
+    "electron:pack": "npm run electron:build && electron-builder --dir",
+    "electron:dist": "npm run electron:build && electron-builder"
   },
   "private": true,
   "dependencies": {
@@ -21,6 +27,7 @@
     "bootstrap": "^4.6.2",
     "chart.js": "^3.9.1",
     "ng2-charts": "^3.1.2",
+    "pouchdb-browser": "^7.3.1",
     "rxjs": "~7.5.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.11.4"
@@ -31,12 +38,41 @@
     "@angular/compiler-cli": "~14.2.0",
     "@types/jasmine": "~4.0.0",
     "@types/node": "~18.16.0",
+    "@types/pouchdb-browser": "^6.1.5",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.3.3",
+    "electron-builder": "^25.1.8",
     "jasmine-core": "~4.3.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
-    "typescript": "~4.7.2"
+    "typescript": "~4.7.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.aemenersol.dashboard",
+    "productName": "Aemenersol Dashboard",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/aem-dashboard/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.business"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Office"
+    }
   }
 }
