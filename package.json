@@ -15,6 +15,9 @@
     "electron:dist": "npm run electron:build && electron-builder"
   },
   "private": true,
+  "overrides": {
+    "@types/node": "~18.16.0"
+  },
   "dependencies": {
     "@angular/animations": "~14.2.0",
     "@angular/common": "~14.2.0",
