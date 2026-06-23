@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, shell, session } = require('electron');
 const path = require('path');
 
 // In dev, ELECTRON_START_URL points at the Angular dev server
@@ -8,10 +8,40 @@ const path = require('path');
 const DEV_SERVER_URL = process.env.ELECTRON_START_URL;
 const isDev = !!DEV_SERVER_URL;
 
+/**
+ * A Content-Security-Policy is only applied in production. Angular's dev
+ * build (`ng serve`) uses an eval-based webpack devtool for fast rebuilds,
+ * which genuinely needs 'unsafe-eval' — adding a strict CSP here would
+ * either break dev mode or force loosening the policy everywhere just to
+ * accommodate it. The production build (AOT, devtool: source-map, no eval)
+ * has no such requirement, so it gets the real, restrictive policy.
+ * connect-src includes the Aemenersol API host since the app calls it
+ * directly from the renderer.
+ */
+const PRODUCTION_CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self' http://test-demo.aemenersol.com https://test-demo.aemenersol.com"
+].join('; ');
+
 /** @type {BrowserWindow | null} */
 let mainWindow = null;
 
 function createMainWindow() {
+  if (!isDev) {
+    session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+      callback({
+        responseHeaders: {
+          ...details.responseHeaders,
+          'Content-Security-Policy': [PRODUCTION_CSP]
+        }
+      });
+    });
+  }
+
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
